@@ -7,6 +7,14 @@ Misma estructura (bloques, orden y pasos) que `clase-b2b` (Signum Scale), con la
 Orden de la landing: barra con cuenta regresiva, hero con VSL, botón y chips, registro, regalos, en la clase, el experto, casos de éxito, para quién es y cierre.
 Orden de la thank you: confirmación con WhatsApp, video, regalos, agendá la clase y cierre.
 
+## Código y despliegue automático
+
+- Repositorio público: [JoelDamato/lanzamiento](https://github.com/JoelDamato/lanzamiento).
+- Proyecto de Vercel: [landing-clase-matias](https://vercel.com/joeldamatos-projects/landing-clase-matias).
+- Rama de producción: `main`. Cada push a esta rama dispara el despliegue en [taller.matirandazzook.com](https://taller.matirandazzook.com).
+- Para subir cambios directamente, cada colaborador necesita permiso de escritura en el repositorio. Antes de subir, ejecutar `npm run lint`, `npm test` y `npm run build`.
+- Las credenciales se configuran en las variables de entorno del proyecto de Vercel. `.env.example` documenta los nombres; los archivos locales con secretos, `reports/`, `outputs/` y `.private/` quedan excluidos de Git y del despliegue.
+
 ## Rutas
 
 - `/` redirige a `/1` y conserva los parámetros de la URL (UTMs, ids de anuncio).
