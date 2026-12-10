@@ -34,9 +34,9 @@ declare global {
   }
 }
 
-const EVENT_ID_KEY = "fb_event_id_2026_11_26";
-const USER_KEY = "fb_lead_user_2026_11_26";
-const META_QUALITY_KEY = "fb_meta_quality_2026_11_26";
+const EVENT_ID_KEY = "fb_event_id_2026_12_17";
+const USER_KEY = "fb_lead_user_2026_12_17";
+const META_QUALITY_KEY = "fb_meta_quality_2026_12_17";
 let metaEligible: boolean | undefined;
 const CAPI_ENDPOINT = "/api/meta-capi";
 

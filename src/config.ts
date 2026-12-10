@@ -4,12 +4,12 @@
 export const CLASS_TITLE =
   "herramientas y pasos para lograr entre un 5 y un 15% extra de rentabilidad";
 
-// Jueves 26 de noviembre de 2026, 19:00 hs de Argentina (UTC-3).
-export const CLASS_START_ISO = "2026-11-26T19:00:00-03:00";
-// Duración que se usa para el evento de calendario (minutos). A confirmar.
-export const CLASS_DURATION_MIN = 90;
+// Jueves 17 de diciembre de 2026, 19:00 hs de Argentina (UTC-3).
+export const CLASS_START_ISO = "2026-12-17T19:00:00-03:00";
+// Duración del vivo (19 a 21 hs, como en la maqueta), en minutos.
+export const CLASS_DURATION_MIN = 120;
 
-export const CLASS_DATE_LABEL = "Jueves 26 de noviembre";
+export const CLASS_DATE_LABEL = "Jueves 17 de diciembre";
 export const CLASS_TIME_LABEL = "19:00 hs";
 
 // Comunidad de WhatsApp del lanzamiento.
@@ -32,5 +32,5 @@ export const THANKS_VSL = {
 // vive solo en el servidor, en la variable de entorno META_CAPI_TOKEN de Vercel.
 export const META_PIXEL_ID = "871683891257529";
 
-export const CLASS_SHORT_DATE = "26/11";
+export const CLASS_SHORT_DATE = "17/12";
 export const ADVISOR_PATH = "/mi-consultor";

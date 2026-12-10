@@ -1,6 +1,6 @@
 import { ATTRIBUTION_KEYS, sanitizeAttribution } from '../../shared/attribution.js';
 
-const STORAGE_KEY = 'webinar-attribution-2026-11-26';
+const STORAGE_KEY = 'desafio-attribution-2026-12-17';
 let memory: Record<string, string> = {};
 
 export function captureAttribution(): Record<string, string> {

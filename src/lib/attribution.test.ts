@@ -26,7 +26,7 @@ it('registers with broken storage and ignores malformed values and unexpanded ma
 });
 
 it('handles missing params and corrupt stored data without breaking registration', async () => {
-  sessionStorage.setItem('webinar-attribution-2026-11-26', '{invalid');
+  sessionStorage.setItem('desafio-attribution-2026-12-17', '{invalid');
   expect((await import('./attribution')).captureAttribution()).toEqual({});
 });
 
