@@ -1470,6 +1470,7 @@ main > * + * {
 .steps-bar p{margin:.4rem 0 0;font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;text-align:center;color:#fff}
 .steps-bar p span{color:#ffd0d4}
 .calendar-card + .calendar-card{margin-top:1rem}
+.cal-alt{margin:0;font-size:.85rem;color:#5b6478}.cal-alt a{color:#1d4ed8;font-weight:600;text-decoration:underline}
 .calendar-card .wa-button{max-width:22rem}
 .asesor-note{display:flex;gap:.6rem;align-items:center;max-width:24rem;padding:.7rem .9rem;border-radius:.9rem;background:var(--paper);border:1px solid #dfe6f3;font-size:.88rem;text-align:left;color:var(--ink)}
 .asesor-note i{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;background:linear-gradient(#5b92ff,#1d4ed8);color:#fff;font-style:normal;font-size:1rem}

@@ -11,6 +11,23 @@ const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const pad = (n: number) => String(n).padStart(2, "0");
 const START = new Date(DESAFIO_START_ISO).getTime();
 
+// Agendar: Google Calendar y archivo .ics (iPhone, Outlook). El vivo dura 2 hs desde el inicio.
+const END = START + 2 * 3600e3;
+const utc = (t: number) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const EVENTO = {
+  titulo: "Desafío en vivo · Club del Costo con Matías Randazzo",
+  detalle: "El link para conectarte se comparte en el grupo de WhatsApp del desafío.",
+};
+const GCAL_URL = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action: "TEMPLATE", text: EVENTO.titulo, dates: `${utc(START)}/${utc(END)}`, details: EVENTO.detalle, ctz: "America/Argentina/Buenos_Aires",
+}).toString();
+const ICS_URL = "data:text/calendar;charset=utf-8," + encodeURIComponent([
+  "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Club del Costo//Desafio//ES", "BEGIN:VEVENT",
+  `UID:desafio-${utc(START)}@clubdelcosto`, `DTSTAMP:${utc(Date.now())}`, `DTSTART:${utc(START)}`, `DTEND:${utc(END)}`,
+  `SUMMARY:${EVENTO.titulo}`, `DESCRIPTION:${EVENTO.detalle.replace(/[,;]/g, "\\$&")}`,
+  "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Recordatorio", "END:VALARM", "END:VEVENT", "END:VCALENDAR",
+].join("\r\n"));
+
 const useCountdown = () => {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -107,6 +124,20 @@ const DesafioGracias = () => {
                 <p className="ty-micro"><strong>Si no entrás al grupo, te perdés el desafío.</strong> El link para conectarte se comparte solo ahí, el mismo jueves.</p>
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        <section className="block block--light block--tint" id="agendar">
+          <div className="wrap wrap--narrow">
+            <Reveal>
+              <div className="calendar-card">
+                <span className="frame-label"><span className="frame-label__dot" aria-hidden="true" />Último paso</span>
+                <h2 className="section-title">Agendá el desafío en vivo</h2>
+                <p className="section-sub">Jueves 17 de diciembre, 19:00 hs (ARG). Un click y queda guardado con recordatorio.</p>
+                <a className="cta-button cta-button--block" href={GCAL_URL} target="_blank" rel="noopener noreferrer">Agregar a Google Calendar</a>
+                <p className="cal-alt">¿Usás iPhone u Outlook? <a href={ICS_URL} download="desafio-club-del-costo.ics">Descargá el evento</a></p>
+              </div>
+            </Reveal>
           </div>
         </section>
 
