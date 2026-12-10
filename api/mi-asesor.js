@@ -28,7 +28,10 @@ export function advisorWhatsapp(contact, advisorName) {
   return /^[1-9]\d{7,14}$/.test(number) ? `https://wa.me/${number}` : null;
 }
 
-export function createAdvisorHandler({ fetchImpl = fetch, store = createNativeStore(), env = process.env } = {}) {
+export function createAdvisorHandler({ fetchImpl = fetch, store, env = process.env } = {}) {
+  // El asesor lo escribe el flujo de GHL en el campo "Setter webinar". La base de datos es un respaldo opcional:
+  // sin DATABASE_URL, un contacto sin asesor todavía queda como "pending" en vez de dar error.
+  const lookupStore = store || (env.DATABASE_URL || env.POSTGRES_URL ? createNativeStore() : null);
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     if (req.method !== 'POST') {
@@ -62,7 +65,8 @@ export function createAdvisorHandler({ fetchImpl = fetch, store = createNativeSt
         const whatsappUrl = assignedSetterWhatsapp(contact, advisorName) || advisorWhatsapp(contact, advisorName);
         return res.status(200).json({ status: 'found', advisorName, ...(whatsappUrl ? { whatsappUrl } : {}) });
       }
-      const job = await store.get({ campaignId: LAUNCH_CAMPAIGN_ID, contactId: contact.id }) || await store.get({ campaignId: PREVIOUS_CAMPAIGN_ID, contactId: contact.id }) || await store.get({ campaignId: NATIVE_CAMPAIGN_ID, contactId: contact.id });
+      if (!lookupStore) return res.status(200).json({ status: 'pending' });
+      const job = await lookupStore.get({ campaignId: LAUNCH_CAMPAIGN_ID, contactId: contact.id }) || await lookupStore.get({ campaignId: PREVIOUS_CAMPAIGN_ID, contactId: contact.id }) || await lookupStore.get({ campaignId: NATIVE_CAMPAIGN_ID, contactId: contact.id });
       if (!job) return res.status(200).json({ status: 'not_found' });
       if (!job.setterId || !job.setterName?.trim()) return res.status(200).json({ status: 'pending' });
       const advisorName = job.setterName.trim();
