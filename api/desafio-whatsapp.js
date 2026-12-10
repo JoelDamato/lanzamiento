@@ -1,6 +1,6 @@
 import { crmClient } from '../server/launch-crm.js';
 import { verifyReceipt } from '../server/desafio.js';
-import { COMMUNITY_INVITE_URL, DESAFIO_GROUP_CLICK_TAG } from '../shared/launch.js';
+import { COMMUNITY_INVITE_URL, DESAFIO_GROUP_CLICK_TAG, DESAFIO_REGISTERED_TAG } from '../shared/launch.js';
 
 export const config = { maxDuration: 30 };
 
@@ -9,7 +9,20 @@ export function createDesafioWhatsappHandler({ env = process.env, call = crmClie
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     // Apertura directa del botón (nueva pestaña o sin JavaScript): va al grupo.
-    if (req.method === 'GET') return res.redirect(302, COMMUNITY_INVITE_URL);
+    // Con ?id=<ID de GHL> (link por WhatsApp): avisa a GHL antes de redirigir. La etiqueta de
+    // registrado dispara el flujo que asigna asesor; la de clic marca que entró al grupo.
+    if (req.method === 'GET') {
+      const id = String(req.query?.id || '');
+      if (/^[A-Za-z0-9]{15,30}$/.test(id) && env.GHL_API_KEY) {
+        try {
+          const { contact } = await call(`/contacts/${id}`, undefined, 'GET');
+          if (contact && (!env.GHL_LOCATION_ID || contact.locationId === env.GHL_LOCATION_ID)) {
+            await call(`/contacts/${id}/tags`, { tags: [DESAFIO_REGISTERED_TAG, DESAFIO_GROUP_CLICK_TAG] });
+          }
+        } catch (e) { console.warn('Redirect signal failed:', e.message); } // nunca bloquea el acceso al grupo
+      }
+      return res.redirect(302, COMMUNITY_INVITE_URL);
+    }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido' });
     const token = req.body?.token;
     let id = null;

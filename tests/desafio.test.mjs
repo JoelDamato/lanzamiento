@@ -99,6 +99,21 @@ test('whatsapp: GET redirige, POST con comprobante etiqueta, comprobante inváli
   r = res(); await h({ method: 'POST', body: {} }, r); assert.equal(r.body.url, COMMUNITY_INVITE_URL);
 });
 
+test('redirect con ID de GHL: etiqueta (asigna asesor) y redirige; ID inválido, ajeno o con falla igual redirige', async () => {
+  const calls = [];
+  const call = async (path, b, method = 'POST') => { calls.push([method, path, b?.tags]); return method === 'GET' ? { contact: { locationId: 'LOC' } } : {}; };
+  const h = createDesafioWhatsappHandler({ env, call });
+  let r = res(); await h({ method: 'GET', query: { id: 'AbC123xyz456QWE789ab' } }, r);
+  assert.equal(r.code, 302); assert.equal(r.location, COMMUNITY_INVITE_URL);
+  assert.deepEqual(calls.at(-1), ['POST', '/contacts/AbC123xyz456QWE789ab/tags', [DESAFIO_REGISTERED_TAG, DESAFIO_GROUP_CLICK_TAG]]);
+  calls.length = 0;
+  r = res(); await h({ method: 'GET', query: { id: '../x' } }, r); assert.equal(r.code, 302); assert.equal(calls.length, 0);
+  const ajeno = createDesafioWhatsappHandler({ env, call: async (p, b, m = 'POST') => { calls.push(m); return m === 'GET' ? { contact: { locationId: 'OTRA' } } : {}; } });
+  r = res(); await ajeno({ method: 'GET', query: { id: 'AbC123xyz456QWE789ab' } }, r); assert.equal(r.location, COMMUNITY_INVITE_URL); assert.deepEqual(calls, ['GET']);
+  const roto = createDesafioWhatsappHandler({ env, call: async () => { throw new Error('CRM_500'); } });
+  r = res(); await roto({ method: 'GET', query: { id: 'AbC123xyz456QWE789ab' } }, r); assert.equal(r.code, 302); assert.equal(r.location, COMMUNITY_INVITE_URL);
+});
+
 test('whatsapp: una falla al etiquetar no bloquea el acceso', async () => {
   const h = createDesafioWhatsappHandler({ env, call: async () => { throw new Error('CRM_500'); } });
   const r = res(); await h({ method: 'POST', body: { token: signReceipt('C123456789', env.GHL_API_KEY) } }, r);
