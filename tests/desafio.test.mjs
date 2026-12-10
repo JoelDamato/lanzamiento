@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lookupPhone, parseRegistration, splitName, signReceipt, verifyReceipt, customFields, FACTURACION } from '../server/desafio.js';
+import { lookupPhone, parseRegistration, splitName, signReceipt, verifyReceipt, customFields, FACTURACION_CRM } from '../server/desafio.js';
 import { createDesafioRegisterHandler } from '../api/desafio-register.js';
 import { createDesafioWhatsappHandler } from '../api/desafio-whatsapp.js';
 import { COMMUNITY_INVITE_URL, DESAFIO_REGISTERED_TAG, DESAFIO_GROUP_CLICK_TAG } from '../shared/launch.js';
@@ -19,7 +19,7 @@ test('parseRegistration normaliza y descarta UTM desconocidas', () => {
   assert.equal(r.ok, true);
   assert.equal(r.value.nombre, 'Laura Gómez Paz');
   assert.equal(r.value.telefono, '+5491123456789');
-  assert.equal(r.value.facturacionTexto, FACTURACION['1M-3M']);
+  assert.equal(r.value.facturacionTexto, FACTURACION_CRM['1M-3M']);
   assert.deepEqual(r.value.attribution, { utm_source: 'ig' });
 });
 
@@ -31,7 +31,7 @@ test('parseRegistration rechaza datos inválidos', () => {
 
 test('customFields guarda facturación y UTM en los campos indicados', () => {
   const f = customFields(parseRegistration(body).value, env);
-  assert.deepEqual(f[0], { id: 'REVFIELD', field_value: 'Entre $1.000.000 y $3.000.000 al mes' });
+  assert.deepEqual(f[0], { id: 'REVFIELD', field_value: 'Entre $1.000.000 y $3.000.000' });
   assert.equal(f[1].field_value, 'ig');
 });
 

@@ -15,6 +15,19 @@ export const FACTURACION = {
   'gt50M': 'Más de $50.000.000 al mes',
   'prefiero-no-decirlo': 'Prefiero no decirlo',
 };
+// Lo que se guarda en GHL (GHL_REVENUE_FIELD_ID) es el mismo texto de los 5 rangos de siempre,
+// para no cambiar el reparto de setters ni los flujos de GHL. La persona elige entre las 9 opciones en pesos.
+export const FACTURACION_CRM = {
+  'lt500k': 'Menos de $1.000.000',
+  '500k-1M': 'Menos de $1.000.000',
+  '1M-3M': 'Entre $1.000.000 y $3.000.000',
+  '3M-5M': 'Entre $3.000.000 y $10.000.000',
+  '5M-10M': 'Entre $3.000.000 y $10.000.000',
+  '10M-30M': 'Más de $10.000.000',
+  '30M-50M': 'Más de $10.000.000',
+  'gt50M': 'Más de $10.000.000',
+  'prefiero-no-decirlo': 'Prefiero no decirlo',
+};
 
 export const phoneValue = value => (typeof value === 'string' ? value.replace(/[\s()-]/g, '') : '');
 export const validPhone = value => /^\+[1-9]\d{7,14}$/.test(value);
@@ -65,7 +78,7 @@ export function parseRegistration(body = {}) {
     const v = body.attribution?.[key];
     if (typeof v === 'string' && v.trim()) attribution[key] = v.trim().slice(0, 200);
   }
-  return { ok: true, value: { nombre, ...splitName(nombre), telefono, facturacion, facturacionTexto: FACTURACION[facturacion], attribution } };
+  return { ok: true, value: { nombre, ...splitName(nombre), telefono, facturacion, facturacionTexto: FACTURACION_CRM[facturacion], attribution } };
 }
 
 /** Campos de GHL a guardar en el upsert. Los IDs vienen de variables de entorno o de este mapa de UTM. */
