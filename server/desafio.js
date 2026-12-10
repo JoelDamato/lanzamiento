@@ -5,11 +5,15 @@ import { DESAFIO_KEY, DESAFIO_LABEL } from '../shared/launch.js';
 
 // Debe coincidir con RANGOS en src/copy/desafio.ts.
 export const FACTURACION = {
-  'no-vendo': 'Todavía no vendo',
-  '<1M': 'Menos de $1.000.000',
-  '1M-3M': 'Entre $1.000.000 y $3.000.000',
-  '3M-10M': 'Entre $3.000.000 y $10.000.000',
-  '>10M': 'Más de $10.000.000',
+  'lt500k': 'Menos de $500.000 al mes',
+  '500k-1M': 'Entre $500.000 y $1.000.000 al mes',
+  '1M-3M': 'Entre $1.000.000 y $3.000.000 al mes',
+  '3M-5M': 'Entre $3.000.000 y $5.000.000 al mes',
+  '5M-10M': 'Entre $5.000.000 y $10.000.000 al mes',
+  '10M-30M': 'Entre $10.000.000 y $30.000.000 al mes',
+  '30M-50M': 'Entre $30.000.000 y $50.000.000 al mes',
+  'gt50M': 'Más de $50.000.000 al mes',
+  'prefiero-no-decirlo': 'Prefiero no decirlo',
 };
 
 export const phoneValue = value => (typeof value === 'string' ? value.replace(/[\s()-]/g, '') : '');

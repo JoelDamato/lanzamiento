@@ -31,7 +31,7 @@ test('parseRegistration rechaza datos inválidos', () => {
 
 test('customFields guarda facturación y UTM en los campos indicados', () => {
   const f = customFields(parseRegistration(body).value, env);
-  assert.deepEqual(f[0], { id: 'REVFIELD', field_value: 'Entre $1.000.000 y $3.000.000' });
+  assert.deepEqual(f[0], { id: 'REVFIELD', field_value: 'Entre $1.000.000 y $3.000.000 al mes' });
   assert.equal(f[1].field_value, 'ig');
 });
 

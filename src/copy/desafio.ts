@@ -4,12 +4,17 @@
 export const DESAFIO_START_ISO = "2026-12-17T19:00:00-03:00";
 export const DESAFIO_END_ISO = "2026-12-17T21:00:00-03:00";
 
+// Opciones del campo de GHL "Nivel de facturación promedio mensual del negocio (En Pesos Argentinos)": el texto debe ser idéntico.
 export const RANGOS = [
-  { v: "no-vendo", t: "Todavía no vendo" },
-  { v: "<1M", t: "Menos de $1.000.000" },
-  { v: "1M-3M", t: "Entre $1.000.000 y $3.000.000" },
-  { v: "3M-10M", t: "Entre $3.000.000 y $10.000.000" },
-  { v: ">10M", t: "Más de $10.000.000" },
+  { v: "lt500k", t: "Menos de $500.000 al mes" },
+  { v: "500k-1M", t: "Entre $500.000 y $1.000.000 al mes" },
+  { v: "1M-3M", t: "Entre $1.000.000 y $3.000.000 al mes" },
+  { v: "3M-5M", t: "Entre $3.000.000 y $5.000.000 al mes" },
+  { v: "5M-10M", t: "Entre $5.000.000 y $10.000.000 al mes" },
+  { v: "10M-30M", t: "Entre $10.000.000 y $30.000.000 al mes" },
+  { v: "30M-50M", t: "Entre $30.000.000 y $50.000.000 al mes" },
+  { v: "gt50M", t: "Más de $50.000.000 al mes" },
+  { v: "prefiero-no-decirlo", t: "Prefiero no decirlo" },
 ] as const;
 
 export const TEMAS = [
