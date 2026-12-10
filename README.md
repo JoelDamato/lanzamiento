@@ -298,7 +298,7 @@ Desafío gratis "Ordená las finanzas de tu negocio de forma simple", jueves 17/
 - Contenido editable en `src/copy/desafio.ts`; fecha de inicio en `DESAFIO_START_ISO`.
 - `POST /api/desafio-register`: upsert en GHL con el WhatsApp como identificador (sin email), guarda el rango en `GHL_REVENUE_FIELD_ID` y las UTM, completa "Primer Origen" si estaba vacío y agrega la etiqueta `desafio 17-12-2026 - registrado`, que dispara el flujo de reparto de setters.
 - `/api/desafio-whatsapp`: devuelve el link de la comunidad (`COMMUNITY_INVITE_URL` en `shared/launch.js`); con el comprobante del registro agrega `desafio 17-12-2026 - clic grupo`. Un GET redirige al grupo.
-- Reparto: el flujo de GHL (duplicado de "Webinar 26/11 | Asignación calificados", con 5 ramas) llama a `/api/launch-turn` con `totalSetters=5`. La campaña `desafio:2026-12-17:ghl` se crea sola en la primera reserva: no hay migración nueva.
-- Setters (IDs de GHL): Tomás Mórtola `RYQkQp4ePHetu333HZA0`, Carola Damato `AlC0z8zwdCBWwj87uuUw`, María Eugenia Soliz `yM3F5Y4rYbuT5tGmqeKl`, Ignacio Joaquín Irusta `JfNbRWZq1Wn6DfYOYbYF`, Nahuel Iasci `BRNLQYAp1Adrg4I24VVM`.
+- Reparto: el flujo de GHL (duplicado de "Webinar 26/11 | Asignación calificados", con 6 ramas) llama a `/api/launch-turn` con `totalSetters=6`. La campaña `desafio:2026-12-17:ghl` se crea sola en la primera reserva: no hay migración nueva.
+- Setters (IDs de GHL): Tomás Mórtola `RYQkQp4ePHetu333HZA0`, Carola Damato `AlC0z8zwdCBWwj87uuUw`, María Eugenia Soliz `yM3F5Y4rYbuT5tGmqeKl`, Ignacio Joaquín Irusta `JfNbRWZq1Wn6DfYOYbYF`, Nahuel Iasci `BRNLQYAp1Adrg4I24VVM` y Carol Garay `m9luPSzHb2hAo2PlMhcW`.
 - Campo de GHL nuevo: "Desafío 17/12 - Facturación mensual" (`uc4d2x5afycmRHoETitL`, texto). Etiquetas nuevas: `desafio 17-12-2026 - registrado` y `... - clic grupo`.
 - Pruebas: `node --test tests/desafio.test.mjs`. En `tests/` fallan `communities`, `crm` y `registration-history` también en `main` (no dependen de este cambio).
