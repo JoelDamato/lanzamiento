@@ -1,3 +1,4 @@
+import { lookupPhone } from '../server/desafio.js';
 import { assignedSetterWhatsapp } from '../server/launch-setters.js';
 import { createNativeStore } from '../server/webinar-native-store.js';
 import { NATIVE_CAMPAIGN_ID } from '../server/webinar-native.js';
@@ -37,7 +38,7 @@ export function createAdvisorHandler({ fetchImpl = fetch, store = createNativeSt
     const value = req.body?.identifier ?? req.body?.email;
     const input = typeof value === 'string' ? value.trim() : '';
     const isEmail = input.includes('@');
-    const identifier = isEmail ? input.toLowerCase() : input.replace(/[\s()-]/g, '');
+    const identifier = isEmail ? input.toLowerCase() : lookupPhone(input);
     if (input.length > 254 || (isEmail ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier) : !/^\+[1-9]\d{7,14}$/.test(identifier))) {
       return res.status(400).json({ error: 'Ingresá tu email o teléfono con código de país (por ejemplo, +54).' });
     }

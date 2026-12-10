@@ -15,6 +15,31 @@ export const FACTURACION = {
 export const phoneValue = value => (typeof value === 'string' ? value.replace(/[\s()-]/g, '') : '');
 export const validPhone = value => /^\+[1-9]\d{7,14}$/.test(value);
 
+/**
+ * Teléfono tal como lo escribe la persona al buscar su asesor -> E.164 como lo guarda el registro.
+ * Acepta "+54 9 11 2345-6789", "+54 11 2345 6789", "11 2345 6789", "011 15 2345 6789" (Argentina por defecto).
+ * Devuelve '' si no parece un teléfono.
+ */
+export function lookupPhone(input) {
+  const raw = String(input || '').trim();
+  if (!/^\+?[\d\s().-]+$/.test(raw)) return '';
+  const digits = raw.replace(/\D/g, '');
+  const plus = raw.startsWith('+');
+  let e164;
+  if (plus || digits.startsWith('00')) e164 = digits.replace(/^00/, '');
+  else if (digits.startsWith('54')) e164 = digits;
+  else {
+    // Argentina sin código de país: sin 0 inicial y sin el 15 del celular.
+    let d = digits.replace(/^0/, '');
+    if (d.length === 12 && /^\d{2,4}15/.test(d)) d = d.replace(/^(\d{2,4})15/, '$1');
+    e164 = d.length === 10 ? '54' + d : d.length === 11 && d.startsWith('9') ? '54' + d : '';
+  }
+  // Los celulares argentinos se guardan como +549...
+  if (/^54(?!9)\d{10}$/.test(e164)) e164 = '549' + e164.slice(2);
+  const out = '+' + e164;
+  return validPhone(out) ? out : '';
+}
+
 /** "María Eugenia Soliz Paz" -> { firstName: "María", lastName: "Eugenia Soliz Paz" } */
 export function splitName(full) {
   const parts = String(full || '').trim().replace(/\s+/g, ' ').split(' ');

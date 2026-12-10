@@ -52,7 +52,7 @@ export default function MiAsesor() {
           <div className="form-card__head">
             <span className="frame-label"><span className="frame-label__dot" aria-hidden="true" /> TU ASESOR</span>
             <h1 className="form-card__title">¿Quién es mi asesor?</h1>
-            <p className="advisor-description" id="advisor-help">Ingresá el email o teléfono que usaste al registrarte para conocer quién te fue asignado. Si usás tu teléfono, incluí el código de país (por ejemplo, +54).</p>
+            <p className="advisor-description" id="advisor-help">Ingresá el email o teléfono que usaste al registrarte para conocer quién te fue asignado. Si usás tu teléfono, escribilo como lo cargaste (por ejemplo, 11 2345 6789 o +54 9 11 2345 6789).</p>
           </div>
           <form className="form-card__form" onSubmit={handleSubmit} aria-busy={loading}>
             <div>

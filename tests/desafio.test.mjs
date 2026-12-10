@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRegistration, splitName, signReceipt, verifyReceipt, customFields, FACTURACION } from '../server/desafio.js';
+import { lookupPhone, parseRegistration, splitName, signReceipt, verifyReceipt, customFields, FACTURACION } from '../server/desafio.js';
 import { createDesafioRegisterHandler } from '../api/desafio-register.js';
 import { createDesafioWhatsappHandler } from '../api/desafio-whatsapp.js';
 import { COMMUNITY_INVITE_URL, DESAFIO_REGISTERED_TAG, DESAFIO_GROUP_CLICK_TAG } from '../shared/launch.js';
@@ -103,4 +103,12 @@ test('whatsapp: una falla al etiquetar no bloquea el acceso', async () => {
   const h = createDesafioWhatsappHandler({ env, call: async () => { throw new Error('CRM_500'); } });
   const r = res(); await h({ method: 'POST', body: { token: signReceipt('C123456789', env.GHL_API_KEY) } }, r);
   assert.equal(r.code, 200); assert.equal(r.body.url, COMMUNITY_INVITE_URL);
+});
+
+test('lookupPhone: el mismo número escrito de distintas formas da el que guarda el registro', () => {
+  for (const v of ['+54 9 11 2345-6789', '+54 11 2345 6789', '11 2345 6789', '011 2345 6789', '011 15 2345 6789', '5491123456789', '(11) 2345-6789']) {
+    assert.equal(lookupPhone(v), '+5491123456789', v);
+  }
+  assert.equal(lookupPhone('+598 94 123 456'), '+59894123456');
+  for (const bad of ['invalid', '123', '', 'a@b.com', '+54 11']) assert.equal(lookupPhone(bad), '', bad);
 });
