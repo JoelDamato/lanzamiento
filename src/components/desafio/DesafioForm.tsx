@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { PAISES, RANGOS, telE164 } from "@/copy/desafio";
 import { submitDesafio } from "@/lib/desafio";
 import { captureAttribution } from "@/lib/attribution";
+import { trackFormSubmitted } from "@/lib/pixel";
 
 const DESTINO = "/gracias";
 
@@ -42,6 +43,8 @@ const DesafioForm = () => {
       setBusy(false);
       return;
     }
+    // Meta: todos los registros cuentan como calificados hasta definir prioridad por rango.
+    trackFormSubmitted(true, { name: nom, email: "", phone: e164 });
     // Se conservan las UTM en la página de gracias.
     const qs = new URLSearchParams(captureAttribution());
     navigate(qs.toString() ? `${DESTINO}?${qs}` : DESTINO);

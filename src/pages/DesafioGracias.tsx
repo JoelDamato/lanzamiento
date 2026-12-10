@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import { AGENDA, DESAFIO_START_ISO } from "@/copy/desafio";
 import { GRACIAS_ART } from "@/copy/desafioArt";
 import { communityUrl } from "@/lib/desafio";
+import { trackWhatsappClick } from "@/lib/pixel";
 
 const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -39,7 +40,9 @@ const DesafioGracias = () => {
     setOpening(true);
     setError("");
     try {
-      window.location.assign(await communityUrl());
+      const url = await communityUrl();
+      trackWhatsappClick(true);
+      window.location.assign(url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Intentá nuevamente.");
     } finally { setOpening(false); }
