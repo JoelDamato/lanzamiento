@@ -141,7 +141,7 @@ export const trackFormSubmitted = (qualified: boolean, user?: PixelUser, eligibl
       const first = user.name.trim().split(/\s+/)[0]?.toLowerCase();
       if (PIXEL_ENABLED && typeof window.fbq === "function") {
         window.fbq("init", META_PIXEL_ID, {
-          em: user.email.trim().toLowerCase(),
+          em: user.email.trim().toLowerCase() || undefined,
           ph: digitsOnly || undefined,
           fn: first || undefined,
         });
