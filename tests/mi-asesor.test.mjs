@@ -7,7 +7,7 @@ async function run({ method = 'POST', email = ' PERSON@example.com ', contact = 
   let lookups = 0;
   const handler = createAdvisorHandler({ env,
     fetchImpl: async url => { assert.equal(new URL(url).searchParams.get('email'), 'person@example.com'); return { ok: !failure, json: async () => ({ contact }) }; },
-    store: { get: async input => { lookups++; assert.ok(['webinar:2026-10-28:ghl','webinar:2026-11-26:ghl'].includes(input.campaignId)); return job; } },
+    store: { get: async input => { lookups++; assert.ok(['webinar:2026-10-28:ghl','webinar:2026-11-26:ghl','desafio:2026-12-17:ghl'].includes(input.campaignId)); return job; } },
   });
   const res = { headers: {}, setHeader(k,v) { this.headers[k]=v; }, status(code) { this.code=code; return this; }, json(body) { this.body=body; return this; } };
   await handler({ method, body: { email } }, res);

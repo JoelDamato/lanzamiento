@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createLaunchRoutingService,LAUNCH_CAMPAIGN_ID} from '../server/launch-routing.js';
-import {QUALIFIED_TAG} from '../shared/launch.js';
+import {DESAFIO_REGISTERED_TAG} from '../shared/launch.js';
 import {LOCATION_ID,discordMessage} from '../server/webinar-routing.js';
 import {publishDiscordJob,createDiscordQueueProcessor,LAUNCH_DISCORD_TOPIC} from '../server/webinar-queue.js';
 
@@ -17,12 +17,12 @@ test('November notifications match the existing setter notice and safely link th
   assert.equal(discordMessage({...job,campaignId:'webinar:2026-10-28:ghl'},{name:'QA'}).embeds[0].title,'Nuevo registro al webinar · 28/10');
 });
 
-test('26 November reservations override legacy priority and use their own campaign',async()=>{
+test('17 December reservations override legacy priority and use their own campaign',async()=>{
   const reservations=[];
   const service=createLaunchRoutingService({
     config:{key:'test',turnFieldId:'turnfield000001',routingMode:'priority_setter_4',revenueFieldId:'revenue000001'},
     store:{reserve:async args=>{reservations.push(args);return {slot:3};}},
-    fetchImpl:async(url,options)=>({ok:true,json:async()=>options.method==='PUT'?{}:{contact:{id:'contactlaunch001',locationId:LOCATION_ID,tags:[QUALIFIED_TAG],customFields:[{id:'revenue000001',value:'Más de 100k USD'}]}}}),
+    fetchImpl:async(url,options)=>({ok:true,json:async()=>options.method==='PUT'?{}:{contact:{id:'contactlaunch001',locationId:LOCATION_ID,tags:[DESAFIO_REGISTERED_TAG],customFields:[{id:'revenue000001',value:'Más de 100k USD'}]}}}),
   });
   await service.reserveTurn('contactlaunch001',6);
   assert.deepEqual(reservations,[{campaignId:LAUNCH_CAMPAIGN_ID,contactId:'contactlaunch001',totalSetters:6}]);
@@ -37,6 +37,6 @@ test('launch Discord jobs publish and consume the November reservation, not Octo
   }});
   await processor(message);
   assert.equal(options.campaignId,LAUNCH_CAMPAIGN_ID);
-  assert.equal(options.registrationTag,QUALIFIED_TAG);
+  assert.equal(options.registrationTag,DESAFIO_REGISTERED_TAG);
   await assert.rejects(processor({...message,campaignId:'unknown'}),/INVALID_QUEUE_MESSAGE/);
 });

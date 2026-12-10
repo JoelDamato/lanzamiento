@@ -34,7 +34,7 @@ function safeText(value, max=200) {
 }
 export function discordMessage(job, contact) {
   const name = contact.name || [contact.firstName,contact.lastName].filter(Boolean).join(' ');
-  if (job.campaignId === 'webinar:2026-11-26:ghl') {
+  if (['webinar:2026-11-26:ghl','desafio:2026-12-17:ghl'].includes(job.campaignId)) {
     const phone = String(contact.phone || '').trim();
     const digits = phone.replace(/[+\s()-]/g, '');
     const whatsapp = /^[1-9]\d{7,14}$/.test(digits)

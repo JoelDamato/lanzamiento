@@ -1,6 +1,7 @@
 import { assignedSetterWhatsapp } from '../server/launch-setters.js';
 import { createNativeStore } from '../server/webinar-native-store.js';
 import { NATIVE_CAMPAIGN_ID } from '../server/webinar-native.js';
+import { LAUNCH_CAMPAIGN_ID, PREVIOUS_CAMPAIGN_ID } from '../server/launch-routing.js';
 
 const ADVISOR_FIELD = 't4wuwvA3ttgiJOCMviBw';
 const WHATSAPP_FIELD = 's8c6GejwM14rq7JT2MVA';
@@ -60,7 +61,7 @@ export function createAdvisorHandler({ fetchImpl = fetch, store = createNativeSt
         const whatsappUrl = assignedSetterWhatsapp(contact, advisorName) || advisorWhatsapp(contact, advisorName);
         return res.status(200).json({ status: 'found', advisorName, ...(whatsappUrl ? { whatsappUrl } : {}) });
       }
-      const job = await store.get({ campaignId: 'webinar:2026-11-26:ghl', contactId: contact.id }) || await store.get({ campaignId: NATIVE_CAMPAIGN_ID, contactId: contact.id });
+      const job = await store.get({ campaignId: LAUNCH_CAMPAIGN_ID, contactId: contact.id }) || await store.get({ campaignId: PREVIOUS_CAMPAIGN_ID, contactId: contact.id }) || await store.get({ campaignId: NATIVE_CAMPAIGN_ID, contactId: contact.id });
       if (!job) return res.status(200).json({ status: 'not_found' });
       if (!job.setterId || !job.setterName?.trim()) return res.status(200).json({ status: 'pending' });
       const advisorName = job.setterName.trim();

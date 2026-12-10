@@ -1,7 +1,7 @@
 import {QueueClient} from '@vercel/queue';
 import {createNativeService,NATIVE_CAMPAIGN_ID} from './webinar-native.js';
 import {LAUNCH_CAMPAIGN_ID} from './launch-routing.js';
-import {QUALIFIED_TAG} from '../shared/launch.js';
+import {DESAFIO_REGISTERED_TAG} from '../shared/launch.js';
 
 const supportedCampaign=id=>[NATIVE_CAMPAIGN_ID,LAUNCH_CAMPAIGN_ID].includes(id);
 
@@ -37,7 +37,7 @@ export function createDiscordQueueProcessor({serviceFactory=createNativeService,
       || !/^[a-zA-Z0-9]{10,40}$/.test(message.contactId))throw new Error('INVALID_QUEUE_MESSAGE');
     // A temporarily disabled worker must not acknowledge pending deliveries.
     if(env.WEBINAR_QUEUE_ENABLED!=='true')throw new Error('QUEUE_DISABLED');
-    const service=serviceFactory({now,deadlineAt:now()+55000,...(message.campaignId===LAUNCH_CAMPAIGN_ID?{campaignId:LAUNCH_CAMPAIGN_ID,registrationTag:QUALIFIED_TAG}:{})});
+    const service=serviceFactory({now,deadlineAt:now()+55000,...(message.campaignId===LAUNCH_CAMPAIGN_ID?{campaignId:LAUNCH_CAMPAIGN_ID,registrationTag:DESAFIO_REGISTERED_TAG}:{})});
     const before=await service.state(message.contactId);
     if(before?.status==='complete')return;
     if(!before)throw new Error('QUEUE_JOB_MISSING');
