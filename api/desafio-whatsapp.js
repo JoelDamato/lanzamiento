@@ -5,7 +5,7 @@ import { COMMUNITY_INVITE_URL, DESAFIO_GROUP_CLICK_TAG, DESAFIO_REGISTERED_TAG }
 export const config = { maxDuration: 30 };
 
 /** Devuelve el link de la comunidad. Con comprobante válido, además etiqueta el clic. */
-export function createDesafioWhatsappHandler({ env = process.env, call = crmClient(env) } = {}) {
+export function createDesafioWhatsappHandler({ env = process.env, call = crmClient(env), pause = ms => new Promise(done => setTimeout(done, ms)) } = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     // Apertura directa del botón (nueva pestaña o sin JavaScript): va al grupo.
@@ -17,6 +17,14 @@ export function createDesafioWhatsappHandler({ env = process.env, call = crmClie
         try {
           const { contact } = await call(`/contacts/${id}`, undefined, 'GET');
           if (contact && (!env.GHL_LOCATION_ID || contact.locationId === env.GHL_LOCATION_ID)) {
+            // Contacto viejo que ya tiene «registrado»: GHL no dispara el flujo al re-agregar una
+            // etiqueta presente. Se la quita y se la vuelve a poner, solo en el primer clic de este
+            // desafío (sin «clic grupo»), para que pase por la rotación una sola vez.
+            const tags = Array.isArray(contact.tags) ? contact.tags : [];
+            if (tags.includes(DESAFIO_REGISTERED_TAG) && !tags.includes(DESAFIO_GROUP_CLICK_TAG)) {
+              await call(`/contacts/${id}/tags`, { tags: [DESAFIO_REGISTERED_TAG] }, 'DELETE');
+              await pause(3000); // sin pausa GHL no registra la etiqueta como nueva y no dispara el flujo
+            }
             await call(`/contacts/${id}/tags`, { tags: [DESAFIO_REGISTERED_TAG, DESAFIO_GROUP_CLICK_TAG] });
           }
         } catch (e) { console.warn('Redirect signal failed:', e.message); } // nunca bloquea el acceso al grupo
